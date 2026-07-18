@@ -1,0 +1,18 @@
+#pragma once
+
+#include "../../utils.hpp"
+
+class shader
+{
+public:
+
+    void init(std::string vertPath, std::string fragPath);
+
+    unsigned int program, vertShader, fragShader;
+
+    void link();
+    void use();
+
+private:
+
+};

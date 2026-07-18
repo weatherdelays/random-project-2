@@ -1,11 +1,28 @@
-#include "glad/glad.h"
-#include "GLFW/glfw3.h"
+#include "engine/shader/shader.hpp"
+#include "engine/EBO/EBO.hpp"
+#include "engine/VAO/VAO.hpp"
+#include "engine/VBO/VBO.hpp"
 
 #include <iostream>
+#include <vector>
 
 // screen size
 const int W = 1080;
 const int H = 1080;
+
+float vertices[] =
+{
+    0.5f,  0.5f, 0.0f,
+    0.5f, -0.5f, 0.0f,
+   -0.5f, -0.5f, 0.0f,
+   -0.5f,  0.5f, 0.0f
+};
+
+unsigned int indices[] =
+{
+    0, 1, 3,
+    1, 2, 3
+};
 
 int main()
 {
@@ -25,10 +42,31 @@ int main()
     gladLoadGL();
     glViewport(0, 0, W, H);
 
+    shader defaultShader;
+    defaultShader.init("../../src/engine/shader/default/default.vert", "../../src/engine/shader/default/default.frag");
+
+    VAO vao;
+    VBO vbo;
+    EBO ebo;
+
+    vao.init();
+    vbo.init(vertices, sizeof(vertices));
+    ebo.init(indices, sizeof(indices));
+
+    vao.setAttrib(0, 3, 3 * sizeof(float), (void*)0);
+
     while(!glfwWindowShouldClose(window))
     {
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
+
+        defaultShader.use();
+
+        vao.bind();
+
+        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+
+        vao.unbind();
 
         glfwSwapBuffers(window);
         glfwPollEvents();

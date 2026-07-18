@@ -9,6 +9,12 @@ add_subdirectory(external/glfw)
 
 add_executable(lucid2D
     src/main.cpp
+    src/engine/shader/shader.cpp
+
+    src/engine/EBO/EBO.cpp
+    src/engine/VAO/VAO.cpp
+    src/engine/VBO/VBO.cpp
+    
     external/glad/src/glad.c
 )
 
