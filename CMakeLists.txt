@@ -10,6 +10,7 @@ add_subdirectory(external/glfw)
 add_executable(lucid2D
     src/main.cpp
     src/engine/shader/shader.cpp
+    src/engine/texture/texture.cpp
 
     src/engine/EBO/EBO.cpp
     src/engine/VAO/VAO.cpp
@@ -20,6 +21,7 @@ add_executable(lucid2D
 
 target_include_directories(lucid2D PRIVATE
     external/glad/include
+    external/stb
 )
 
 target_link_libraries(lucid2D PRIVATE OpenGL::GL glfw)

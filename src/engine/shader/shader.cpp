@@ -31,3 +31,8 @@ void shader::init(std::string vertPath, std::string fragPath)
 void shader::link() { glLinkProgram(program); }
 
 void shader::use() { glUseProgram(program); }
+
+void shader::setInt(const char* uniform, int value)
+{
+    glUniform1i(glGetUniformLocation(program, uniform), value);
+}

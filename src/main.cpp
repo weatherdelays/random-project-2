@@ -1,4 +1,6 @@
 #include "engine/shader/shader.hpp"
+#include "engine/texture/texture.hpp"
+
 #include "engine/EBO/EBO.hpp"
 #include "engine/VAO/VAO.hpp"
 #include "engine/VBO/VBO.hpp"
@@ -12,10 +14,11 @@ const int H = 1080;
 
 float vertices[] =
 {
-    0.5f,  0.5f, 0.0f,
-    0.5f, -0.5f, 0.0f,
-   -0.5f, -0.5f, 0.0f,
-   -0.5f,  0.5f, 0.0f
+    // position             // color                     // texture coords
+    0.5f,  0.5f, 0.0f,      1.0f, 1.0f, 1.0f, 1.0f,      1.0f, 1.0f,
+    0.5f, -0.5f, 0.0f,      1.0f, 1.0f, 1.0f, 1.0f,      1.0f, 0.0f,
+   -0.5f, -0.5f, 0.0f,      1.0f, 1.0f, 1.0f, 1.0f,      0.0f, 0.0f,
+   -0.5f,  0.5f, 0.0f,      1.0f, 1.0f, 1.0f, 1.0f,      0.0f, 1.0f
 };
 
 unsigned int indices[] =
@@ -45,15 +48,24 @@ int main()
     shader defaultShader;
     defaultShader.init("../../src/engine/shader/default/default.vert", "../../src/engine/shader/default/default.frag");
 
+    texture defaultTexture;
+    defaultTexture.init("../../assets/panting.png", 0);
+    defaultShader.setInt("tex", 0);
+
     VAO vao;
     VBO vbo;
     EBO ebo;
-
+    
     vao.init();
     vbo.init(vertices, sizeof(vertices));
     ebo.init(indices, sizeof(indices));
 
-    vao.setAttrib(0, 3, 3 * sizeof(float), (void*)0);
+    // vertex position attribute
+    vao.setAttrib(0, 3, 9 * sizeof(float), (void*)0);
+    // vertex color attribute
+    vao.setAttrib(1, 4, 9 * sizeof(float), (void*)(3 * sizeof(float)));
+    // vertex texture coordinate attribute
+    vao.setAttrib(2, 2, 9 * sizeof(float), (void*)(7 * sizeof(float)));
 
     while(!glfwWindowShouldClose(window))
     {
@@ -61,7 +73,7 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);
 
         defaultShader.use();
-
+        defaultTexture.bind();
         vao.bind();
 
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);

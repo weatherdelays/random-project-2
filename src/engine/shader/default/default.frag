@@ -2,7 +2,12 @@
 
 out vec4 fragColor;
 
+in vec4 color;
+in vec2 texCoords;
+
+uniform sampler2D tex;
+
 void main()
 {
-    fragColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+    fragColor = texture(tex, texCoords);
 }
